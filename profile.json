@@ -1,0 +1,45 @@
+{
+  "name": "Devesh Sawant",
+  "username": "deveshsawant05",
+  "role": "Full-stack developer",
+  "intro": "I build for the web, automate the boring stuff, and experiment with AI.",
+  "bio": "I build web apps, automation systems, and AI-powered products.",
+  "website": {"label": "deveshsawant05.tech", "url": "https://www.deveshsawant05.tech/"},
+  "linkedin": "https://www.linkedin.com/in/deveshsawant05/",
+  "github": "https://github.com/deveshsawant05",
+  "now": [
+    "Building an agentic AI trip planner",
+    "Built an AI interviewer for Oddmind Innovations",
+    "Exploring intelligent automation and AI agents"
+  ],
+  "current": {
+    "name": "Agentic AI Trip Planner",
+    "description": "Exploring AI agents that can research, reason, and coordinate personalized travel planning."
+  },
+  "projects": [
+    {
+      "id": "bulkmailer",
+      "name": "BulkMailer",
+      "category": "Email automation",
+      "url": "https://bulkmailer2025.vercel.app/",
+      "screenshot": "bulkmailer-hero",
+      "description": "A full-stack email automation platform for personalized campaigns, reusable templates, queue-driven delivery, and campaign management.",
+      "technologies": ["Next.js", "TypeScript", "FastAPI", "Redis", "Supabase", "AWS"]
+    },
+    {
+      "id": "zariya",
+      "name": "Interviews by Zariya AI",
+      "category": "Voice AI · Project contribution",
+      "url": "https://interviews.zariya.ai/",
+      "screenshot": "zariya-hero",
+      "description": "An AI interviewer I helped build for Oddmind Innovations, with real-time voice, mock interview workflows, and structured feedback.",
+      "technologies": ["Next.js", "React", "TypeScript", "Python", "Node.js", "FastAPI", "PostgreSQL", "AWS", "LiveKit", "LLM integration", "Speech-to-text", "Text-to-speech"]
+    }
+  ],
+  "stack": [
+    {"name": "Languages & web", "tone": "sage", "technologies": {"Python": "python", "TypeScript": "typescript", "JavaScript": "javascript", "C++": "cplusplus", "SQL": "sql", "HTML5": "html5", "CSS3": "css3"}},
+    {"name": "Frameworks & runtimes", "tone": "lavender", "technologies": {"React": "react", "Next.js": "nextjs", "Tailwind CSS": "tailwindcss", "Node.js": "nodejs", "Express.js": "express", "FastAPI": "fastapi", "Flask": "flask"}},
+    {"name": "Data & real time", "tone": "blue", "technologies": {"PostgreSQL": "postgresql", "MongoDB": "mongodb", "Redis": "redis", "Supabase": "supabase", "LiveKit": "livekit"}},
+    {"name": "Cloud & tooling", "tone": "yellow", "technologies": {"Amazon Web Services": "amazonwebservices", "AWS EC2": "aws-ec2", "AWS S3": "aws-s3", "Docker": "docker", "Kubernetes": "kubernetes", "Amazon EKS": "aws-eks", "Linux": "linux", "Git": "git", "GitHub": "github", "Vercel": "vercel"}}
+  ]
+}

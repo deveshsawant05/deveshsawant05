@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-width="auto">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub profile preview</title>
+    <link rel="stylesheet" href="preview.css">
+    <script src="preview.js" type="module"></script>
+  </head>
+  <body>
+    <section class="preview-bar" aria-label="Preview controls">
+      <strong>Profile preview</strong>
+      <div class="preview-controls">
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="light" checked><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Viewport</legend>
+          <label><input type="radio" name="width" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="width" value="desktop"><span>Desktop</span></label>
+          <label><input type="radio" name="width" value="mobile"><span>Mobile</span></label>
+        </fieldset>
+        <label class="motion-toggle"><input type="checkbox" name="motion" checked> Motion</label>
+        <label class="inspect-control">
+          <span>Inspect</span>
+          <select id="components" disabled><option value="all">Full profile</option></select>
+        </label>
+      </div>
+    </section>
+
+    <div class="profile-frame">
+      <header class="github-header">
+        <span class="github-wordmark" aria-hidden="true">GitHub</span>
+        <a id="github-crumb" class="github-crumb">Profile</a>
+      </header>
+      <main class="profile-layout">
+        <aside class="profile-aside" aria-label="Profile">
+          <div id="avatar" class="avatar" aria-hidden="true"></div>
+          <div class="profile-identity">
+            <h1 id="profile-name"></h1>
+            <p id="profile-handle"></p>
+          </div>
+          <a id="profile-site"></a>
+        </aside>
+        <section class="profile-main" aria-label="Profile README">
+          <nav class="profile-tabs" aria-label="GitHub profile">
+            <a id="overview-link" aria-current="page">Overview</a>
+            <a id="repositories-link">Repositories</a>
+            <a id="stars-link">Stars</a>
+          </nav>
+          <div class="readme-frame">
+            <div class="readme-title"><span id="repo-owner">Profile</span> / README.md</div>
+            <p id="preview-status" role="status">Loading the generated README…</p>
+            <article id="readme" class="markdown-body" aria-label="Generated README"></article>
+            <article id="isolated" class="markdown-body" aria-label="Selected component" hidden></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
