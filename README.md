@@ -4,109 +4,87 @@
 <a href="https://www.deveshsawant05.tech/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/website-dark.svg">
-  <img src="assets/generated/website-light.svg" width="233" alt="deveshsawant05.tech">
+  <img src="assets/generated/website-light.svg" width="218" alt="deveshsawant05.tech">
 </picture>
 </a>
 </div>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/hero-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/hero-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/hero-dark.svg">
-  <img src="assets/generated/hero-light.svg" width="100%" alt="Devesh Sawant. I build for the web, automate the boring stuff, and experiment with AI.">
+  <img src="assets/generated/hero-light.svg" width="100%" alt="Devesh Sawant. Web apps, automation, and AI.">
 </picture>
-</p>
+</div>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/terminal-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/terminal-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/terminal-dark.svg">
   <img src="assets/generated/terminal-light.svg" width="100%" alt="Terminal. Full-stack developer. Building an agentic AI trip planner; Built an AI interviewer for Oddmind Innovations; Exploring intelligent automation and AI agents.">
 </picture>
-</p>
+</div>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/current-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/current-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/current-dark.svg">
   <img src="assets/generated/current-light.svg" width="100%" alt="Currently building. Agentic AI Trip Planner. Exploring AI agents that can research, reason, and coordinate personalized travel planning.">
 </picture>
-</p>
+</div>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/projects-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/projects-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/projects-dark.svg">
   <img src="assets/generated/projects-light.svg" width="100%" alt="Featured projects">
 </picture>
-</p>
+</div>
 
-<p>
+<div>
 <a href="https://bulkmailer2025.vercel.app/">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/bulkmailer-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/bulkmailer-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/bulkmailer-dark.svg">
   <img src="assets/generated/bulkmailer-light.svg" width="100%" alt="BulkMailer. A full-stack email automation platform for personalized campaigns, reusable templates, queue-driven delivery, and campaign management. Open live project.">
 </picture>
 </a>
-</p>
+</div>
 
-<p>
+<div>
 <a href="https://interviews.zariya.ai/">
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/zariya-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/zariya-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/zariya-dark.svg">
   <img src="assets/generated/zariya-light.svg" width="100%" alt="Interviews by Zariya AI. An AI interviewer I helped build for Oddmind Innovations, with real-time voice, mock interview workflows, and structured feedback. Open live project.">
 </picture>
 </a>
-</p>
+</div>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/tech-stack-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/tech-stack-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/tech-stack-dark.svg">
   <img src="assets/generated/tech-stack-light.svg" width="100%" alt="Tech stack. Languages, frameworks, data platforms, cloud services, and tools. See the text version for the full list.">
 </picture>
-</p>
+</div>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/activity-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/activity-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
   <img src="assets/generated/activity-light.svg" width="100%" alt="GitHub public contribution calendar. 55 contributions from 2025-11-23 to 2026-11-25.">
 </picture>
-</p>
+</div>
 
 <details>
 <summary>Previous GitHub activity</summary>
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/activity-2025-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/activity-2025-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-2025-dark.svg">
   <img src="assets/generated/activity-2025-light.svg" width="100%" alt="Public GitHub calendar for 2025. 317 contributions.">
 </picture>
 </p>
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/activity-2024-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/activity-2024-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-2024-dark.svg">
   <img src="assets/generated/activity-2024-light.svg" width="100%" alt="Public GitHub calendar for 2024. 254 contributions.">
 </picture>
 </p>
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/activity-2023-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/activity-2023-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-2023-dark.svg">
   <img src="assets/generated/activity-2023-light.svg" width="100%" alt="Public GitHub calendar for 2023. 3 contributions.">
 </picture>
@@ -138,13 +116,11 @@
 </ul>
 </details>
 
-<p>
+<div>
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/footer-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/generated/footer-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/footer-dark.svg">
   <img src="assets/generated/footer-light.svg" width="100%" alt="See you around.">
 </picture>
-</p>
+</div>
 
 <p align="center"><a href="https://www.deveshsawant05.tech/">deveshsawant05.tech</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/deveshsawant05/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/deveshsawant05">GitHub</a></p>

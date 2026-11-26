@@ -2,9 +2,8 @@ const rootUrl = new URL("../", import.meta.url);
 const params = new URLSearchParams(location.search);
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const systemReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const smallScreen = matchMedia("(max-width: 600px)");
 const nativePictures = params.get("native") === "1";
-const validWidths = new Set(["auto", "desktop", "mobile", "content"]);
+const validWidths = new Set(["auto", "desktop", "narrow", "content"]);
 
 const options = {
   theme: params.get("theme") === "dark" || (!params.has("theme") && systemDark.matches) ? "dark" : "light",
@@ -40,7 +39,6 @@ function initControls() {
     updateParam("motion", motion.checked ? "on" : "off");
     render();
   });
-  smallScreen.addEventListener("change", render);
   select.addEventListener("change", inspect);
 }
 
@@ -48,20 +46,6 @@ function updateParam(name, value) {
   const url = new URL(location.href);
   url.searchParams.set(name, value);
   history.replaceState(null, "", url);
-}
-
-function mediaMatches(media) {
-  return media.split(/\s+and\s+/i).every((condition) => {
-    const color = /\(\s*prefers-color-scheme:\s*(dark|light)\s*\)/i.exec(condition);
-    if (color) return options.theme === color[1].toLowerCase();
-    const width = /\(\s*(max|min)-width:\s*(\d+)px\s*\)/i.exec(condition);
-    if (!width) return matchMedia(condition).matches;
-
-    let viewport = window.innerWidth;
-    if (options.width === "mobile") viewport = Math.min(viewport, 430);
-    if (options.width === "desktop" || options.width === "content") viewport = Math.max(viewport, 846);
-    return width[1] === "max" ? viewport <= Number(width[2]) : viewport >= Number(width[2]);
-  });
 }
 
 function imageUrl(value) {
@@ -95,7 +79,7 @@ function paint(pictures) {
       for (const source of sources) setAttribute(source.element, "srcset", imageUrl(source.url));
       setAttribute(img, "src", imageUrl(fallback));
     } else {
-      const match = sources.find((source) => mediaMatches(source.media));
+      const match = sources.find((source) => source.media === `(prefers-color-scheme: ${options.theme})`);
       for (const source of sources) setAttribute(source.element, "media", "not all");
       setAttribute(img, "src", imageUrl(match?.url || fallback));
     }

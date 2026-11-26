@@ -23,18 +23,17 @@ class Context:
     faces: dict
     t: dict
     width: int
-    mobile: bool
 
     @property
     def pad(self):
-        return self.tokens["spacing"]["mobileInset" if self.mobile else "inset"]
+        return self.tokens["spacing"]["inset"]
 
     def sized(self, width):
         return replace(self, width=width)
 
 
-def entry(key, alt, renderer, url=None, mobile=True):
-    return key, alt, renderer, url, mobile
+def entry(key, alt, renderer, url=None):
+    return key, alt, renderer, url
 
 
 def generate():
@@ -47,7 +46,7 @@ def generate():
     name = profile["name"]
     current = profile["current"]
     entries = [
-        entry("website", profile["website"]["label"], components.website, mobile=False),
+        entry("website", profile["website"]["label"], components.website),
         entry("hero", f'{name}. {profile["intro"]}', components.hero),
         entry("terminal", f'Terminal. {profile["role"]}. {"; ".join(profile["now"])}.', components.terminal),
         entry("current", f'Currently building. {current["name"]}. {current["description"]}', components.current),
@@ -65,19 +64,17 @@ def generate():
     ]
     history_entries = [
         entry(f'activity-{year["year"]}', f'Public GitHub calendar for {year["year"]}. {year["total"]} contributions.',
-              partial(components.activity_year, data=year))
+              partial(components.activity, data=year))
         for year in history
     ]
     files = {}
     for theme, palette in tokens["themes"].items():
-        for key, _, render, _, mobile in entries + history_entries:
-            for layout in ("desktop", "mobile") if mobile else ("desktop",):
-                suffix = "-phone" if layout == "mobile" else ""
-                context = Context(ROOT, profile, tokens, fonts, palette, tokens["dimensions"][layout], layout == "mobile")
-                files[OUTPUT / f"{key}{suffix}-{theme}.svg"] = render(context)
-    readable = [(key, alt, url) for key, alt, _, url, _ in entries if key != "website"]
-    historical = [(key, alt) for key, alt, _, _, _ in history_entries]
-    files[ROOT / "README.md"] = readme.render(profile, readable, historical, tokens["dimensions"]["breakpoint"])
+        context = Context(ROOT, profile, tokens, fonts, palette, tokens["width"])
+        for key, _, render, _ in entries + history_entries:
+            files[OUTPUT / f"{key}-{theme}.svg"] = render(context)
+    readable = [(key, alt, url) for key, alt, _, url in entries if key != "website"]
+    historical = [(key, alt) for key, alt, _, _ in history_entries]
+    files[ROOT / "README.md"] = readme.render(profile, readable, historical)
     return files
 
 

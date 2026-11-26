@@ -4,7 +4,7 @@ from .svgkit import circle, group, path, rect, star
 
 
 def workstation(tile, x, y, scale):
-    hero = tile.ctx.t["hero"]
+    theme = tile.ctx.t
     t = tile.ctx.tokens["computer"]
     ink = t["outline"]
     pale = t["phosphor"]
@@ -16,7 +16,7 @@ def workstation(tile, x, y, scale):
         f'<stop offset="1" stop-color="{pale}" stop-opacity="0"/></linearGradient>'
     )
     parts = [
-        path("M9 201 C45 195 214 189 255 208S222 229 110 226 5 217 9 201Z", hero["shadow"]),
+        path("M9 201 C45 195 214 189 255 208S222 229 110 226 5 217 9 201Z", theme["shadow"]),
         path("M77 152 H193 L201 187 H66Z", t["side"], ink, 2),
         path("M68 22 Q71 13 84 13 H203 Q223 17 231 33 L239 135 Q240 151 226 160 L203 169H69Z",
              t["side"], ink, 2),
@@ -41,9 +41,9 @@ def workstation(tile, x, y, scale):
         path("M71 186H185 M66 192H188 M61 199H193 M79 185l-5 14 M94 185l-4 14 M110 185l-3 7"
              " M126 185v7 M143 185l2 7 M160 185l3 14 M177 185l4 14",
              stroke=t["detail"], stroke_width=1.4, stroke_linecap="round"),
-        group(star(245, 28, 13, hero["accent"]) + star(260, 56, 6, hero["accent"]), class_="float"),
-        star(31, 57, 9, hero["accent"]),
-        path("M9 146q18-8 25 3t-13 10q-12-4 16-25", stroke=hero["accent"], stroke_width=1.5,
+        group(star(245, 28, 13, theme["accent"]) + star(260, 56, 6, theme["accent"]), class_="float"),
+        star(31, 57, 9, theme["accent"]),
+        path("M9 146q18-8 25 3t-13 10q-12-4 16-25", stroke=theme["accent"], stroke_width=1.5,
              stroke_linecap="round", opacity=".7"),
         group(rect(0, 0, 48, 25, t["note"], 4, stroke=ink, stroke_width=1.5)
               + path("M9 8H36 M9 12H31 M9 16H25", stroke=t["noteInk"], stroke_width=1.5,
@@ -54,27 +54,28 @@ def workstation(tile, x, y, scale):
 
 
 def travel_map(tile, x, y, scale):
-    t = tile.ctx.t["planner"]
+    theme = tile.ctx.t
+    t = theme["map"]
     route = "M31 124q32-31 73-26t54-27q20-39 48-25t50 14q19-3 39-33"
     plane_ink = tile.ctx.tokens["computer"]["noteInk"]
-    tile.defs["map-clip"] = '<clipPath id="map-clip">' + rect(0, 0, 330, 158, "white", 14) + '</clipPath>'
+    tile.defs["map-clip"] = '<clipPath id="map-clip">' + rect(0, 0, 330, 158, "white") + '</clipPath>'
     elements = [
-        rect(0, 0, 330, 158, t["map"], 14),
+        rect(0, 0, 330, 158, t["ground"]),
         path("M1 88C32 62 66 75 93 58S129 13 165 9s45 21 75 22 45-14 89-13V1H14Q1 1 1 14Z", t["land"]),
         path("M329 93c-32-17-56-14-88 9s-48 19-75 36c-11 7-23 15-31 19h179q15 0 15-15Z", t["water"]),
         path("M8 60C39 41 61 55 88 41S123 3 151 3 M17 66c32-12 61-8 84-24s37-27 71-30"
              " M174 150c24-17 51-18 76-36s46-24 73-13 M211 150c27-9 45-26 67-32s38-4 45-1",
-             stroke=t["line"], stroke_width=1, opacity=".38"),
-        path(route, stroke=t["accent"],
+             stroke=theme["line"], stroke_width=1, opacity=".65"),
+        path(route, stroke=theme["accent"],
              stroke_width=2.6, stroke_dasharray="2 7", stroke_linecap="round"),
-        circle(32, 123, 7, t["map"], stroke=t["accent"], stroke_width=2),
-        circle(32, 123, 2.5, t["accent"]),
-        path("M288 27a9 9 0 1 1 18 0q0 5-9 13-9-8-9-13Z", t["pin"]),
-        circle(297, 27, 2.7, t["map"]),
+        circle(32, 123, 7, t["ground"], stroke=theme["accent"], stroke_width=2),
+        circle(32, 123, 2.5, theme["accent"]),
+        path("M288 27a9 9 0 1 1 18 0q0 5-9 13-9-8-9-13Z", theme["accent"]),
+        circle(297, 27, 2.7, t["ground"]),
         group(path("M-14 4L15 -11L6 12L1 3Z", t["plane"], plane_ink, 1.3, stroke_linejoin="round")
               + path("M1 3l14-14", stroke=plane_ink, stroke_width=1.2), class_="flight",
               transform="translate(166 62)", style=f"--route: path('{route}')"),
     ]
     art = group("".join(elements), clip_path="url(#map-clip)")
-    tile.add(group(art + rect(0, 0, 330, 158, "none", 14, stroke=t["line"], stroke_width=1),
+    tile.add(group(art + rect(0, 0, 330, 158, "none", stroke=theme["line"], stroke_width=1),
                    transform=f"translate({x} {y}) scale({scale})"))

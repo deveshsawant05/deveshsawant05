@@ -2,7 +2,7 @@
   "name": "Devesh Sawant",
   "username": "deveshsawant05",
   "role": "Full-stack developer",
-  "intro": "I build for the web, automate the boring stuff, and experiment with AI.",
+  "intro": "Web apps, automation, and AI.",
   "bio": "I build web apps, automation systems, and AI-powered products.",
   "website": {"label": "deveshsawant05.tech", "url": "https://www.deveshsawant05.tech/"},
   "linkedin": "https://www.linkedin.com/in/deveshsawant05/",
@@ -37,9 +37,9 @@
     }
   ],
   "stack": [
-    {"name": "Languages & web", "tone": "sage", "technologies": {"Python": "python", "TypeScript": "typescript", "JavaScript": "javascript", "C++": "cplusplus", "SQL": "sql", "HTML5": "html5", "CSS3": "css3"}},
-    {"name": "Frameworks & runtimes", "tone": "lavender", "technologies": {"React": "react", "Next.js": "nextjs", "Tailwind CSS": "tailwindcss", "Node.js": "nodejs", "Express.js": "express", "FastAPI": "fastapi", "Flask": "flask"}},
-    {"name": "Data & real time", "tone": "blue", "technologies": {"PostgreSQL": "postgresql", "MongoDB": "mongodb", "Redis": "redis", "Supabase": "supabase", "LiveKit": "livekit"}},
-    {"name": "Cloud & tooling", "tone": "yellow", "technologies": {"Amazon Web Services": "amazonwebservices", "AWS EC2": "aws-ec2", "AWS S3": "aws-s3", "Docker": "docker", "Kubernetes": "kubernetes", "Amazon EKS": "aws-eks", "Linux": "linux", "Git": "git", "GitHub": "github", "Vercel": "vercel"}}
+    {"name": "Languages & web", "technologies": {"Python": "python", "TypeScript": "typescript", "JavaScript": "javascript", "C++": "cplusplus", "SQL": "sql", "HTML5": "html5", "CSS3": "css3"}},
+    {"name": "Frameworks & runtimes", "technologies": {"React": "react", "Next.js": "nextjs", "Tailwind CSS": "tailwindcss", "Node.js": "nodejs", "Express.js": "express", "FastAPI": "fastapi", "Flask": "flask"}},
+    {"name": "Data & real time", "technologies": {"PostgreSQL": "postgresql", "MongoDB": "mongodb", "Redis": "redis", "Supabase": "supabase", "LiveKit": "livekit"}},
+    {"name": "Cloud & tooling", "technologies": {"Amazon Web Services": "amazonwebservices", "AWS EC2": "aws-ec2", "AWS S3": "aws-s3", "Docker": "docker", "Kubernetes": "kubernetes", "Amazon EKS": "aws-eks", "Linux": "linux", "Git": "git", "GitHub": "github", "Vercel": "vercel"}}
   ]
 }

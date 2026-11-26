@@ -23,7 +23,7 @@ if (!executable) {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const viewportHeight = 1000;
 const viewports = [
-  [1280, 'desktop'], [1440, 'desktop'], [846, 'content'], [390, 'mobile'], [430, 'mobile'],
+  [1280, 'desktop'], [1440, 'desktop'], [846, 'content'], [390, 'narrow'], [430, 'narrow'],
 ];
 const themes = ['light', 'dark'];
 const output = values.output ? resolve(values.output) : await mkdtemp(join(tmpdir(), 'profile-visual-'));
@@ -36,6 +36,8 @@ const mime = {
 };
 
 const readme = await readFile(join(root, 'README.md'), 'utf8');
+assert(!/<source\b[^>]*\bmedia="[^"]*(?:max|min)-width/i.test(readme),
+  'README picture sources must not select art by viewport width');
 const githubHtml = values.github ? await renderOnGitHub(readme) : null;
 const server = createServer(async (request, response) => {
   try {
@@ -79,6 +81,7 @@ try {
   const page = await connect(target.webSocketDebuggerUrl);
   try {
     await page.call('Page.enable');
+    const previewAssets = new Map();
     for (const [width, type] of viewports) {
       for (const theme of themes) {
         await setViewport(page, width, theme);
@@ -87,6 +90,7 @@ try {
         const checked = await waitForImages(page, '#readme');
         assert(checked.scrollWidth <= width, `${width}px ${theme}: the preview overflows horizontally`);
         assert(checked.pictures > 0, `${width}px ${theme}: generated picture elements are missing`);
+        checkThemeAssets(previewAssets, theme, checked.picked);
         if (width === 390 && theme === 'light') await checkHistoryDropdown(page);
 
         const { cssContentSize } = await page.call('Page.getLayoutMetrics');
@@ -212,10 +216,21 @@ async function waitForImages(page, container) {
     }));
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     return { broken, pictures: target.querySelectorAll('picture').length,
+      picked: images.map((image) => image.currentSrc && new URL(image.currentSrc).pathname),
       scrollWidth: document.documentElement.scrollWidth };
   })()`);
   assert.equal(details.broken.length, 0, details.broken.join('\n'));
   return details;
+}
+
+function checkThemeAssets(byTheme, theme, picked) {
+  assert(picked.length > 0 && picked.every((path) => path.endsWith(`-${theme}.svg`) && !path.includes('-phone-')),
+    `Expected ${theme} SVGs with no width variants`);
+  if (byTheme.has(theme)) {
+    assert.deepEqual(picked, byTheme.get(theme), `The ${theme} artwork must be identical across viewports`);
+  } else {
+    byTheme.set(theme, picked);
+  }
 }
 
 async function renderOnGitHub(markdown) {
@@ -257,12 +272,12 @@ async function checkGitHubPictures(page, markdown) {
   const originalCount = (tag) => [...markdown.matchAll(new RegExp(`<${tag}\\b`, 'gi'))].length;
   const expectedPictureLinks = [...markdown.matchAll(/<a href="([^"]+)">\s*<picture>/gi)]
     .map(([, href]) => href);
-  const choices = new Set();
+  const byTheme = new Map();
   for (const width of [1440, 390]) {
     for (const theme of themes) {
       await setViewport(page, width, theme);
       await navigate(page, url);
-      await waitForImages(page, 'main');
+      const { picked } = await waitForImages(page, 'main');
       const result = await page.evaluate(`(() => {
         const pictures = [...document.querySelectorAll('picture')];
         return {
@@ -271,18 +286,20 @@ async function checkGitHubPictures(page, markdown) {
           links: document.querySelectorAll('a[href]').length,
           pictureLinks: pictures.map((picture) => picture.closest('a')?.getAttribute('href')).filter(Boolean),
           details: document.querySelectorAll('details > summary').length,
-          picked: pictures.map((picture) => new URL(picture.querySelector('img').currentSrc).pathname),
+          themeOnly: [...document.querySelectorAll('picture source')].every((source) =>
+            ['(prefers-color-scheme: light)', '(prefers-color-scheme: dark)'].includes(source.getAttribute('media'))),
         };
       })()`);
       assert.equal(result.pictures, originalCount('picture'), 'GitHub sanitized picture count');
-      assert.equal(result.sources, originalCount('source'), 'GitHub sanitized responsive sources');
+      assert.equal(result.sources, originalCount('source'), 'GitHub sanitized theme sources');
+      assert(result.themeOnly, 'GitHub picture sources must select by theme only');
       assert.equal(result.details, originalCount('summary'), 'GitHub sanitized details toggles');
       assert(result.links >= originalCount('a'), 'GitHub sanitized links');
       assert.deepEqual(result.pictureLinks, expectedPictureLinks, 'GitHub sanitized picture destinations');
       if (width === 390 && theme === 'light') await checkHistoryDropdown(page);
-      choices.add(JSON.stringify(result.picked));
+      checkThemeAssets(byTheme, theme, picked);
     }
   }
-  assert.equal(choices.size, 4, 'GitHub HTML should select distinct assets at each tested theme and width');
-  console.log('GitHub Markdown render preserved pictures, srcsets, links and details. Chromium selected distinct desktop/mobile and light/dark asset sets.');
+  assert.notDeepEqual(byTheme.get('light'), byTheme.get('dark'), 'GitHub HTML should select distinct theme assets');
+  console.log('GitHub preserved picture sources, links and details. Chromium used one SVG set per theme at every width.');
 }

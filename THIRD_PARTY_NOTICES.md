@@ -2,8 +2,8 @@
 
 ## Fonts
 
-- **Bricolage Grotesque** is copyright 2022 by the Bricolage Grotesque Project Authors and licensed under the SIL Open Font License 1.1. The original font is [bundled here](assets/fonts/BricolageGrotesque.ttf) with its [license](assets/fonts/BricolageGrotesque-OFL.txt). [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque)
-- **DM Mono** is copyright 2020 by the DM Mono Project Authors and licensed under the SIL Open Font License 1.1. The original font is [bundled here](assets/fonts/DMMono.ttf) with its [license](assets/fonts/DMMono-OFL.txt). [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/dmmono)
+- **Host Grotesk** is copyright 2023 by the Host Grotesk Project Authors and licensed under the SIL Open Font License 1.1. The original variable font is [bundled here](assets/fonts/HostGrotesk.ttf) with its [license](assets/fonts/HostGrotesk-OFL.txt). [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/hostgrotesk)
+- **IBM Plex Mono** is copyright 2017 by IBM Corp. with the reserved font name “Plex” and licensed under the SIL Open Font License 1.1. The original regular font is [bundled here](assets/fonts/IBMPlexMono.ttf) with its [license](assets/fonts/IBMPlexMono-OFL.txt). [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/ibmplexmono)
 
 The build uses **FontTools 4.59.2** under the MIT License to measure these fonts and draw glyph outlines. [FontTools license](https://github.com/fonttools/fonttools/blob/4.59.2/LICENSE)
 

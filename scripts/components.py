@@ -1,4 +1,4 @@
-"""Profile cards. All sizes are in SVG user units at the selected artboard width."""
+"""The ruled worksheet sections and their internal layouts."""
 
 from datetime import date
 from math import ceil
@@ -8,122 +8,109 @@ from .svgkit import Tile, circle, data_uri, group, path, rect, star
 
 
 def hero(c):
-    palette = c.t["hero"]
-    x = c.pad + 8
-    y = 46 if c.mobile else 52
-    size = c.tokens["type"]["heroMobile" if c.mobile else "hero"]
-    names = c.faces["display"].wrap(c.profile["name"], size, 315 if c.mobile else 480, -1.5)
-    last = y + size + (len(names) - 1) * size * .89
-    intro_size = 20 if c.mobile else 21
-    intro_width = 304 if c.mobile else 414
-    intro = c.faces["body"].wrap(c.profile["intro"], intro_size, intro_width)
-    intro_bottom = last + 51 + (len(intro) - 1) * 27
-    computer_top = max(257, intro_bottom + 18)
-    height = computer_top + 209 if c.mobile else max(248, intro_bottom + 34)
-    tile = Tile(c, height)
-    tile.paper("surface", dotted=True, palette=palette)
-    tile.text(x, y, "HEY, I'M", 14, "mono", palette["accent"], tracking=1.7)
-    for index, line in enumerate(names):
-        tile.text(x, y + size + index * size * .89, line, size, "display", palette["ink"], tracking=-1.5)
-    tile.add(path(f"M{x+3} {last+14}q48 -9 100 -3t63 -4", stroke=palette["accent"], stroke_width=2,
-                  stroke_linecap="round"))
-    tile.lines(x, last + 51, c.profile["intro"], intro_size, intro_width, 27, fill=palette["muted"])
-    workstation(tile, 69 if c.mobile else 535, computer_top if c.mobile else (height - 214) / 2,
-                .82 if c.mobile else .94)
-    return tile.finish(c.profile["name"])
+    tile = Tile(c, 204)
+    t = c.t
+    x = c.pad
+    tile.board(top=True)
+    tile.text(x, 57, c.profile["role"].upper(), c.tokens["type"]["label"], "mono",
+              t["accent"], tracking=1.15)
+    size = c.tokens["type"]["hero"]
+    name = c.profile["name"]
+    tile.text(x, 111, name, size, "display", tracking=-1)
+    tile.text(x, 145, c.profile["intro"], c.tokens["type"]["body"] + 1, "mono", t["muted"])
+    tile.defs["halftone"] = (
+        '<pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">'
+        + circle(2, 2, .8, t["dot"], opacity=.65) + "</pattern>"
+    )
+    art_w = 248
+    art_x = c.width - x - art_w
+    tile.add(rect(art_x, 20, art_w, 164, t["surface"], stroke=t["line"], stroke_width=1),
+             rect(art_x + 1, 21, art_w - 2, 162, "url(#halftone)"))
+    workstation(tile, art_x + 32, 26, .7)
+    return tile.finish(name)
 
 
 def website(c):
-    c = c.sized(233)
-    tile = Tile(c, 39)
-    t = c.t["hero"]
-    tile.add(rect(3, 4, 228, 33, t["shadow"], 8),
-             rect(1, 1, 228, 33, t["sticker"], 8, stroke=t["line"], stroke_width=1),
-             circle(19, 17, 7, "none", stroke=t["accent"], stroke_width=1.2),
-             path("M12 17h14M19 10c-5 5-5 9 0 14M19 10c5 5 5 9 0 14", stroke=t["accent"], stroke_width=1.1))
-    tile.text(32, 22, c.profile["website"]["label"], 14, "mono", t["ink"])
-    tile.add(path("M207 13h9v9M216 13l-9 9", stroke=t["accent"], stroke_width=1.4,
+    tile = Tile(c.sized(218), 42)
+    t = c.t
+    tile.add(rect(1, 3, 199, 29, t["button"]),
+             circle(16, 17.5, 5.5, "none", stroke=t["buttonInk"], stroke_width=1),
+             path("M11 17.5h10M16 12c-3 4-3 7 0 11M16 12c3 4 3 7 0 11",
+                  stroke=t["buttonInk"], stroke_width=.8))
+    tile.text(27, 21.5, c.profile["website"]["label"], 11.5, "mono", t["buttonInk"])
+    tile.add(path("M179 15h7v7M186 15l-7 7", stroke=t["buttonInk"], stroke_width=1.1,
                   stroke_linecap="round", stroke_linejoin="round"))
     return tile.finish(c.profile["website"]["label"])
 
 
 def terminal(c):
-    size = c.tokens["type"]["terminal"] + (1 if c.mobile else 0)
-    leading = 23 if c.mobile else 22
-    x = c.pad
-    y = 74
-    indent = c.faces["mono"].width("$ ", size)
-    width = c.width - 2 * x
-    user = c.profile["name"].split()[0].lower()
-    logs = [
-        ("$ ", "whoami"),
-        ("", f'{user} · {c.profile["role"].lower()}'),
-        ("", ""),
-        ("", c.profile["bio"]),
-        ("", ""),
-        ("$ ", "cat now.txt"),
-        *[("› ", item) for item in c.profile["now"]],
-        ("$ ", ""),
-    ]
-    rows = []
-    for prompt, text in logs:
-        for index, line in enumerate(c.faces["mono"].wrap(text or " ", size, width - (indent if prompt else 0))):
-            rows.append((prompt if index == 0 else "", line, bool(prompt)))
-    tile = Tile(c, y + (len(rows) - 1) * leading + 22)
+    size = c.tokens["type"]["terminal"]
+    leading = 19
+    x, top = c.pad, 20
+    left, right = x + 18, 364
+    panel_w = c.width - 2 * x
     t = c.t["terminal"]
-    tile.add(rect(1, 1, c.width - 2, tile.height - 2, t["surface"], 19,
-                  stroke=t["line"], stroke_width=1.4),
-             rect(2, 2, c.width - 4, 43, t["head"], 18),
-             rect(2, 27, c.width - 4, 18, t["head"]))
-    for index, color in enumerate(("#f1a28c", "#eccb83", "#a4d4df")):
-        tile.add(circle(x + index * 15 + 4, 22, 4.1, color))
-    tile.text(c.width / 2, 27, f"{user}@workspace: ~", 13, "mono", t["text"], align="center")
-    for prompt, line, indented in rows:
-        tile.text(x, y, prompt, size, "mono", t["accent"])
-        tile.text(x + (indent if indented else 0), y, line, size, "mono",
-                  t["text"] if prompt == "$ " else t["muted"])
-        y += leading
-    tile.add(rect(x + indent, y - leading - 12, 9, 15, t["accent"], 1, class_="cursor"))
+    user = c.profile["name"].split()[0].lower()
+    mono = c.faces["mono"]
+    bio = mono.wrap(c.profile["bio"], size, right - left - 28)
+    prompt_w = mono.width("$ ", size)
+    now = [
+        mono.wrap(item, size, x + panel_w - 18 - right - prompt_w)
+        for item in c.profile["now"]
+    ]
+    first_row = top + 56
+    left_count = 3 + len(bio)
+    right_count = 2 + sum(map(len, now))
+    panel_bottom = first_row + (max(left_count, right_count) - 1) * leading + 20
+    tile = Tile(c, panel_bottom + 20)
+    tile.board()
+    tile.add(rect(x, top, panel_w, panel_bottom - top, t["surface"],
+                  stroke=t["line"], stroke_width=1),
+             rect(x + 1, top + 1, panel_w - 2, 29, t["head"]),
+             path(f"M{right-17} {top+45}V{panel_bottom-16}", stroke=t["line"], stroke_width=1))
+    for index, color in enumerate(("#c37f63", "#dba773", "#afa18d")):
+        tile.add(circle(left + index * 12 + 2, top + 15, 3, color))
+    tile.text(c.width / 2, top + 19, f"{user}@workspace: ~", 11.5, "mono", t["text"], align="center")
+
+    tile.text(left, first_row, "$", size, "mono", t["accent"])
+    tile.text(left + prompt_w, first_row, "whoami", size, "mono", t["text"])
+    tile.text(left, first_row + leading, f'{user} · {c.profile["role"].lower()}', size, "mono", t["muted"])
+    for index, line in enumerate(bio):
+        tile.text(left, first_row + (3 + index) * leading, line, size, "mono", t["muted"])
+
+    tile.text(right, first_row, "$", size, "mono", t["accent"])
+    tile.text(right + prompt_w, first_row, "cat now.txt", size, "mono", t["text"])
+    y = first_row + leading
+    for lines in now:
+        tile.text(right, y, "›", size, "mono", t["accent"])
+        for line in lines:
+            tile.text(right + prompt_w, y, line, size, "mono", t["muted"])
+            y += leading
+    tile.text(right, y, "$", size, "mono", t["accent"])
+    tile.add(rect(right + prompt_w, y - 10.5, 8, 13, t["accent"], class_="cursor"))
     return tile.finish("Developer terminal")
 
 
 def current(c):
-    x = c.pad + 5
-    t = c.t["planner"]
-    title = c.profile["current"]["name"]
-    description = c.profile["current"]["description"]
-    title_size = 41 if c.mobile else 37
-    title_width = 278 if c.mobile else 410
-    title_leading = 44 if c.mobile else 42
-    description_width = 302 if c.mobile else 404
-    title_rows = c.faces["display"].wrap(title, title_size, title_width)
-    description_rows = c.faces["body"].wrap(description, 18, description_width)
-    description_y = 91 + len(title_rows) * title_leading + 1
-    map_y = description_y + len(description_rows) * 23 + 5 if c.mobile else 27
-    scale = .97 if c.mobile else 1.075
-    desc_bottom = description_y + (len(description_rows) - 1) * 23
-    tile = Tile(c, map_y + 158 * scale + 21 if c.mobile else max(224, desc_bottom + 34))
-    tile.paper("surface", palette=t)
-    tile.add(circle(x + 4, 34, 4, t["accent"]))
-    tile.text(x + 16, 39, "CURRENTLY BUILDING", 13, "mono", t["accent"], tracking=1.2)
-    tile.lines(x, 91, title, title_size, title_width, title_leading, "display", t["ink"])
-    tile.lines(x, description_y, description, 18, description_width, 23, fill=t["muted"])
-    travel_map(tile, x if c.mobile else 459, map_y, scale)
-    return tile.finish(title)
+    tile = Tile(c, 184)
+    x = c.pad
+    t = c.t
+    content = c.profile["current"]
+    tile.board()
+    tile.text(x, 50, "CURRENTLY BUILDING", c.tokens["type"]["label"], "mono",
+              t["accent"], tracking=1)
+    tile.text(x, 90, content["name"], c.tokens["type"]["heading"], "display", tracking=-.4)
+    tile.lines(x, 121, content["description"], c.tokens["type"]["body"], 384, 21, fill=t["muted"])
+    scale = .9
+    travel_map(tile, c.width - x - 330 * scale, 20, scale)
+    return tile.finish(content["name"])
 
 
 def heading(c, title):
-    tile = Tile(c, 60 if c.mobile else 70)
+    tile = Tile(c, 64)
     x = c.pad
-    typography = c.tokens["type"]
-    y = 41 if c.mobile else 46
-    tile.text(x, y, title, typography["headingMobile" if c.mobile else "heading"],
-              "display", tracking=-.6)
-    edge = c.width - x
-    tile.add(star(edge - 6, y - 10, 7, c.t["green"]),
-             star(edge - 23, y - 4, 3, c.t["green"]),
-             path(f"M{x} {y+13}H{edge}", stroke=c.t["line"], stroke_width=1.2,
-                  stroke_linecap="round"))
+    tile.board()
+    tile.text(x, 41, title, c.tokens["type"]["heading"], "display", tracking=-.44)
     return tile.finish(title)
 
 
@@ -135,195 +122,144 @@ def screenshot_file(c, slug):
     return None
 
 
-def chips(c, values, width, size, icon=False):
+def chips(c, values, width, size):
     rows, row, remaining = [], [], width
     for label, slug in values:
-        has_icon = icon and (c.root / "assets" / "icons" / f"{slug}.svg").is_file()
-        length = ceil(c.faces["body"].width(label, size)) + (34 if has_icon else 18)
+        logo = slug if slug and (c.root / "assets" / "icons" / f"{slug}.svg").is_file() else None
+        length = ceil(c.faces["body"].width(label, size)) + (29 if logo else 14)
         if row and length > remaining:
             rows.append(row)
             row, remaining = [], width
-        row.append((label, slug if has_icon else None, length))
+        row.append((label, logo, length))
         remaining -= length + 6
     if row:
         rows.append(row)
     return rows
 
 
-def draw_chips(tile, rows, x, y, size, height, line):
+def draw_chips(tile, rows, x, y, size, height=21, leading=27):
     t = tile.ctx.t
     for row in rows:
         cursor = x
         for label, logo, width in row:
-            tile.add(rect(cursor, y, width, height, "#faf8ee" if logo else t["white"],
-                          tile.ctx.tokens["shape"]["sticker"],
-                          stroke=t["line"], stroke_width=.8))
+            fill = "#f5ebd9" if logo else t["surface"]
+            ink = "#31261d" if logo else t["ink"]
+            tile.add(rect(cursor, y, width, height, fill, stroke=t["line"], stroke_width=.7))
             if logo:
                 image = tile.ctx.root / "assets" / "icons" / f"{logo}.svg"
-                tile.add(f'<image x="{cursor+7}" y="{y+(height-14)/2}" width="14" height="14" href="{data_uri(image)}"/>')
-            tile.text(cursor + (24 if logo else 9), y + height / 2 + size * .32, label, size,
-                      fill="#263333" if logo else t["ink"])
+                tile.add(f'<image x="{cursor+6}" y="{y+(height-12)/2}" width="12" height="12" href="{data_uri(image)}"/>')
+            tile.text(cursor + (21 if logo else 7), y + height / 2 + size * .32, label, size, fill=ink)
             cursor += width + 6
-        y += line
-    return y
+        y += leading
 
 
 def project(c, p, index):
     t = c.t
-    color = ("peach", "blue")[index]
-    x, image_x = (c.pad, c.pad) if c.mobile else ((c.pad + 7, 435) if index == 0 else (435, c.pad))
-    content_w = c.width - x * 2 if c.mobile else 382
-    image_w = c.width - 2 * c.pad if c.mobile else 381
-    image_h = round(image_w * 1000 / 1440)
-    title_size = 34 if c.mobile else 41
-    title_lines = c.faces["display"].wrap(p["name"], title_size, content_w)
-    body_size = c.tokens["type"]["body"]
-    desc_lines = c.faces["body"].wrap(p["description"], body_size, content_w)
-    tech_size = 14.5 if c.mobile else 13.5
-    tech_rows = chips(c, [(item, None) for item in p["technologies"]], content_w, tech_size)
-    image_y = 24 if not c.mobile else 54 + len(title_lines) * (title_size + 2)
-    text_y = 67 + len(title_lines) * (title_size + 2)
-    if c.mobile:
-        text_y = image_y + image_h + 67
-    tag_y = text_y + len(desc_lines) * 22 - 3
-    height = max(image_y + image_h + 56, tag_y + len(tech_rows) * 29 + 54)
-    tile = Tile(c, height)
-    tile.paper(color)
-    tile.text(x, 32, p["category"].upper(), 12.5, "mono", t["muted"], tracking=.5)
-    tile.lines(x, 73, p["name"], title_size, content_w, title_size + 2, "display")
-    tile.add(rect(image_x + 4, image_y + 5, image_w, image_h + 25, t["shadow"], 12),
-             rect(image_x, image_y, image_w, image_h + 24, t["white"], 12,
-                  stroke=t["line"], stroke_width=1))
+    typography = c.tokens["type"]
+    gap = c.tokens["spacing"]["gutter"]
+    image_w, image_h = 365, round(365 * 1000 / 1440)
+    x, image_x = (c.pad, c.pad + image_w + gap) if index == 0 else (c.pad + image_w + gap, c.pad)
+    content_w = c.width - 2 * c.pad - image_w - gap
+    image_y = 22
+    body_size = typography["body"]
+    description_lines = c.faces["body"].wrap(p["description"], body_size, content_w)
+    title_rows = c.faces["display"].wrap(p["name"], 30, content_w)
+    description_y = 65 + len(title_rows) * 32
+    tags = chips(c, [(name, None) for name in p["technologies"]], content_w, 12)
+    tag_y = description_y + (len(description_lines) - 1) * 20 + 14
+    button_y = tag_y + len(tags) * 27 + 8
+    tile = Tile(c, max(image_y + image_h + 40, button_y + 47))
+    tile.board()
+    tile.text(x, 34, p["category"].upper(), typography["label"], "mono", t["accent"], tracking=.25)
+    tile.lines(x, 67, p["name"], 30, content_w, 32, "display")
+    tile.lines(x, description_y, p["description"], body_size, content_w, 20, fill=t["muted"])
+    draw_chips(tile, tags, x, tag_y, 12)
+    tile.add(rect(x, button_y, 136, 28, t["button"]))
+    tile.text(x + 68, button_y + 18.5, "Visit live project", 11, "mono", t["buttonInk"], align="center")
+
+    tile.add(rect(image_x + 3, image_y + 4, image_w, image_h + 19, t["shadow"]),
+             rect(image_x, image_y, image_w, image_h + 19, t["surface"],
+                  stroke=t["line"], stroke_width=1.2))
     for i in range(3):
-        tile.add(circle(image_x + 12 + i * 10, image_y + 12, 2.4, t["line"]))
+        tile.add(circle(image_x + 10 + i * 8, image_y + 9, 1.6, t["muted"]))
     file = screenshot_file(c, p["screenshot"])
     if file:
-        tile.image(file, image_x + 2, image_y + 22, image_w - 4, image_h, 9)
+        tile.image(file, image_x + 1, image_y + 18, image_w - 2, image_h, 0)
     else:
-        tile.text(image_x + image_w / 2, image_y + image_h / 2, "Screenshot pending", 15,
+        tile.text(image_x + image_w / 2, image_y + image_h / 2, "Screenshot pending", 13,
                   "mono", t["muted"], align="center")
-    tile.lines(x, text_y, p["description"], body_size, content_w, 22)
-    draw_chips(tile, tech_rows, x, tag_y, tech_size, 23, 29)
-    link_y = tag_y + len(tech_rows) * 29 + 22
-    link_label = "Visit live project"
-    link_color = t["green"] if index == 0 else t["violet"]
-    tile.text(x, link_y, link_label, 15, "bold", link_color)
-    link_w = round(c.faces["bold"].width(link_label, 15), 2)
-    tile.add(path(f"M{x} {link_y+5}h{link_w}", stroke=link_color, stroke_width=.8))
     return tile.finish(p["name"])
 
 
 def technology_stack(c):
-    categories = c.profile["stack"]
-    tile = Tile(c, 1)
-    x, y = c.pad, 70 if c.mobile else 79
-    gutter = c.tokens["spacing"]["gutter"]
-    content_w = c.width - 2 * x
-    columns = 1 if c.mobile else 2
-    chip_size = 15 if c.mobile else 14
-    for start in range(0, len(categories), columns):
-        row = categories[start:start + columns]
-        first_width = round((content_w - gutter) * .44)
-        widths = (first_width, content_w - gutter - first_width) if len(row) == 2 else (content_w,)
-        boxes = []
-        for category, box_w in zip(row, widths):
-            rows = chips(c, list(category["technologies"].items()), box_w - 32, chip_size, icon=True)
-            boxes.append((category, rows, 53 + len(rows) * 34))
-        box_h = max(item[-1] for item in boxes)
-        left = x
-        for (category, rows, height), box_w in zip(boxes, widths):
-            tile.add(rect(left, y, box_w, height, c.t[category["tone"]], c.tokens["shape"]["small"],
-                          stroke=c.t["line"], stroke_width=1))
-            tile.text(left + 16, y + 34, category["name"], 23, "display")
-            draw_chips(tile, rows, left + 16, y + 44, chip_size, 27, 34)
-            left += box_w + gutter
-        y += box_h + gutter
-    tile.height = ceil(y - gutter + c.pad)
-    existing = tile.parts
-    tile.parts = []
-    tile.paper("paper", dotted=True)
-    tile.text(x, 49 if c.mobile else 55, "Tech stack", 34 if c.mobile else 42, "display")
-    tile.add(*existing)
+    t = c.t
+    x, y = c.pad, 59
+    right = c.width - x
+    chip_x = x + 233
+    rows = [
+        (category, chips(c, list(category["technologies"].items()), right - chip_x - 13, 12.8))
+        for category in c.profile["stack"]
+    ]
+    heights = [max(42, len(chip_rows) * 27 + 13) for _, chip_rows in rows]
+    tile = Tile(c, y + sum(heights) + 21)
+    tile.board()
+    tile.text(x, 37, "Tech stack", c.tokens["type"]["heading"], "display", tracking=-.44)
+    tile.add(rect(x, y, right - x, sum(heights), t["surface"], stroke=t["line"], stroke_width=1),
+             path(f"M{chip_x-13} {y}V{y+sum(heights)}", stroke=t["line"], stroke_width=1))
+    for (category, chip_rows), height in zip(rows, heights):
+        tile.text(x + 13, y + height / 2 + 5.5, category["name"], 15.5, "bold")
+        draw_chips(tile, chip_rows, chip_x, y + (height - (len(chip_rows) - 1) * 27 - 21) / 2, 12.8)
+        y += height
+        tile.add(path(f"M{x} {y}H{right}", stroke=t["line"], stroke_width=1))
     return tile.finish("Tech stack")
 
 
-def calendar_cells(tile, days, x, y, weeks, max_count):
-    step = (tile.width - 2 * x) / weeks
-    cell = min(step - 2.3, 11)
-    levels = tile.ctx.t["levels"]
-    for index, day in enumerate(days):
-        if day is None:
-            continue
-        count = day["count"]
-        level = min(4, ceil(4 * count / max_count)) if count else 0
-        tile.add(rect(round(x + (index // 7) * step, 2), y + (index % 7) * 13,
-                      cell, 10, levels[level], 2))
-
-
-def calendar_dates(tile, first, last, x, y):
-    for value, position, alignment in ((first, x, "left"), (last, tile.width - x, "right")):
-        day = date.fromisoformat(value)
-        tile.text(position, y, f"{day:%b} {day.day}, {day.year}", 12, "mono", tile.ctx.t["muted"], align=alignment)
-
-
-def calendar_legend(tile, x, y):
-    t = tile.ctx.t
-    tile.text(x, y, "Public GitHub contribution calendar", tile.ctx.tokens["type"]["caption"], "body", t["muted"])
-    for index, color in enumerate(t["levels"]):
-        tile.add(rect(tile.width - x - 66 + index * 14, y - 11, 10, 10, color, 2))
-
-
 def activity(c, data):
-    tile = Tile(c, 231 if c.mobile else 236)
-    tile.paper("sage")
-    x = c.pad
-    tile.text(x, 43, "GitHub activity", 30 if c.mobile else 38, "display")
     t = c.t
-    if not data:
-        tile.lines(x, 92, "The public contribution calendar is currently unavailable.", 17,
-                   c.width - x * 2, 23, fill=t["muted"])
-        return tile.finish("GitHub activity unavailable")
-    weeks_total = ceil(len(data["days"]) / 7)
-    weeks_visible = min(26, weeks_total) if c.mobile else weeks_total
-    days = data["days"][(weeks_total - weeks_visible) * 7:]
-    max_count = max(day["count"] for day in data["days"])
-    calendar_cells(tile, days, x, 105, weeks_visible, max_count)
-    total = sum(item["count"] for item in days)
-    tile.text(x, 72, f"{total} contributions shown", 15, "mono", t["muted"])
-    calendar_dates(tile, days[0]["date"], days[-1]["date"], x, 96)
-    calendar_legend(tile, x, 216)
-    return tile.finish("GitHub contribution calendar")
-
-
-def activity_year(c, data):
-    year = data["year"]
-    title = f"{year} contributions"
     x = c.pad
-    tile = Tile(c, 343 if c.mobile else 225)
-    tile.paper("sage")
-    tile.text(x, 43, title, 30 if c.mobile else 36, "display")
-    label = "contribution" if data["total"] == 1 else "contributions"
-    tile.text(x, 72, f'{data["total"]} {label}', 15, "mono", c.t["muted"])
-    first_day = date.fromisoformat(data["days"][0]["date"])
-    padding = (first_day.weekday() + 1) % 7
-    days = [None] * padding + data["days"]
-    weeks = ceil(len(days) / 7)
-    band_width = ceil(weeks / 2) if c.mobile else weeks
-    max_count = max(day["count"] for day in data["days"])
-    for index, start in enumerate(range(0, len(days), band_width * 7)):
-        band = days[start:start + band_width * 7]
-        y = 104 + index * 118
-        calendar_cells(tile, band, x, y, band_width, max_count)
-        calendar_dates(tile, band[padding if start == 0 else 0]["date"], band[-1]["date"], x, y - 9)
-    calendar_legend(tile, x, tile.height - 17)
+    year = data.get("year") if data else None
+    title = f"{year} contributions" if year else "GitHub activity"
+    tile = Tile(c, 188 if data else 103)
+    tile.board(top=year is not None)
+    tile.text(x, 39, title, c.tokens["type"]["heading"], "display", tracking=-.44)
+    if not data:
+        tile.text(x, 70, "The public contribution calendar is currently unavailable.", 14, fill=t["muted"])
+        return tile.finish("GitHub activity unavailable")
+    right = c.width - x
+    count = data["total"]
+    label = "contribution" if count == 1 else "contributions"
+    tile.text(right, 37, f"{count} {label}", 13, "mono", t["accent"], align="right")
+    first = date.fromisoformat(data["start"])
+    last = date.fromisoformat(data["end"])
+    tile.add(rect(x, 54, right - x, 113, t["surface"], stroke=t["line"], stroke_width=1))
+    inner_x = x + 12
+    inner_right = right - 12
+    tile.text(inner_x, 73, f"{first:%b} {first.day}, {first.year}", 11.5, "mono", t["muted"])
+    tile.text(inner_right, 73, f"{last:%b} {last.day}, {last.year}", 11.5, "mono", t["muted"], align="right")
+    middle = c.width / 2
+    tile.text(middle - 31, 73, "Less", 10.5, "mono", t["muted"], align="right")
+    for index, color in enumerate(t["levels"]):
+        tile.add(rect(middle - 25 + 11 * index, 65, 8, 8, color))
+    tile.text(middle + 33, 73, "More", 10.5, "mono", t["muted"])
+    days = data["days"]
+    day_offset = (first.weekday() + 1) % 7
+    max_count = max(day["count"] for day in days)
+    weeks = ceil((len(days) + day_offset) / 7)
+    step = (inner_right - inner_x) / weeks
+    for index, day in enumerate(days, day_offset):
+        value = day["count"]
+        level = min(4, ceil(4 * value / max_count)) if value else 0
+        tile.add(rect(round(inner_x + (index // 7) * step, 2), 83 + (index % 7) * 11,
+                      step - 3, 8, t["levels"][level]))
     return tile.finish(title)
 
 
 def footer(c):
-    tile = Tile(c, 86 if c.mobile else 100)
-    tile.paper("yellow", dotted=True)
-    x, y = c.pad + 4, 51 if c.mobile else 61
-    tile.text(x, y, "See you around.", 30 if c.mobile else 40, "display", tracking=-.65)
-    tile.add(group(star(c.width - x - 19, y - 11, 14, c.t["green"])
-                   + star(c.width - x - 41, y + 5, 6, c.t["green"]), class_="float"))
+    tile = Tile(c, 69)
+    t = c.t
+    x = c.pad
+    tile.board(top=True)
+    tile.text(x, 43, "See you around.", 24, "display", tracking=-.35)
+    tile.add(group(star(c.width - x - 8, 33, 8, t["accent"])
+                   + star(c.width - x - 23, 40, 4, t["accent"]), class_="float"))
     return tile.finish("See you around.")

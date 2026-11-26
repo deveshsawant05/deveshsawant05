@@ -40,10 +40,10 @@ class Face:
 
 def load_faces(root):
     fonts = root / "assets" / "fonts"
-    sans = fonts / "BricolageGrotesque.ttf"
+    sans = fonts / "HostGrotesk.ttf"
     return {
-        "display": Face(sans, opsz=48, wdth=100, wght=800),
-        "bold": Face(sans, opsz=18, wdth=100, wght=710),
-        "body": Face(sans, opsz=14, wdth=100, wght=485),
-        "mono": Face(fonts / "DMMono.ttf"),
+        "display": Face(sans, wght=560),
+        "bold": Face(sans, wght=640),
+        "body": Face(sans, wght=440),
+        "mono": Face(fonts / "IBMPlexMono.ttf"),
     }

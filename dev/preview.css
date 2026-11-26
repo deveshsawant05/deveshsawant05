@@ -174,6 +174,7 @@ a:focus-visible, select:focus-visible, input:focus-visible {
 #preview-status { margin: 0; color: var(--muted); }
 .markdown-body { overflow-wrap: anywhere; }
 .markdown-body img { max-width: 100%; box-sizing: content-box; }
+.markdown-body > div:not([align]) :is(a, picture, img) { display: block; }
 .markdown-body p, .markdown-body details { margin: 0 0 16px; }
 .markdown-body details > summary { cursor: pointer; }
 .markdown-body details[open] > summary { margin-bottom: 8px; }
@@ -187,8 +188,8 @@ a:focus-visible, select:focus-visible, input:focus-visible {
 :root[data-width="content"] :is(.github-header, .profile-aside, .profile-tabs, .readme-title) { display: none; }
 :root[data-width="content"] .readme-frame { padding: 0; border: 0; border-radius: 0; }
 
-:root[data-width="mobile"] .profile-frame { max-width: 430px; }
-:root[data-width="mobile"] .profile-layout {
+:root[data-width="narrow"] .profile-frame { max-width: 430px; }
+:root[data-width="narrow"] .profile-layout {
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 16px;
@@ -202,16 +203,16 @@ a:focus-visible, select:focus-visible, input:focus-visible {
   :root[data-width="desktop"] .profile-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
-:root[data-width="mobile"] .profile-aside {
+:root[data-width="narrow"] .profile-aside {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   align-items: center;
   gap: 4px 16px;
   padding-top: 0;
 }
-:root[data-width="mobile"] .avatar { font-size: 21px; }
-:root[data-width="mobile"] .profile-identity { margin: 0; }
-:root[data-width="mobile"] #profile-site { grid-column: 2; }
+:root[data-width="narrow"] .avatar { font-size: 21px; }
+:root[data-width="narrow"] .profile-identity { margin: 0; }
+:root[data-width="narrow"] #profile-site { grid-column: 2; }
 
 @media (max-width: 900px) {
   :root:not([data-width="content"]) .profile-aside {

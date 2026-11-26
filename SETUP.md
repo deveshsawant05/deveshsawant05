@@ -17,7 +17,7 @@ The build writes `README.md` and `assets/generated/`. It reads the checked-in as
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local preview](http://127.0.0.1:8000/dev/). It displays the generated README in a GitHub-style frame. Choose **Light** or **Dark**, select **Auto**, **Desktop**, or **Mobile** for width, turn **Motion** off for a still view, or use **Inspect** to isolate a component. For an exact viewport, choose **Auto** and resize the browser. Rebuild and reload after editing the source.
+Open [the local preview](http://127.0.0.1:8000/dev/). It displays the generated README in a GitHub-style frame. Choose **Light** or **Dark**, select **Auto**, **Desktop**, or **Narrow** to size the frame, turn **Motion** off for a still view, or use **Inspect** to isolate a component. All widths use the same SVG artwork for the selected theme. For an exact viewport, choose **Auto** and resize the browser. Rebuild and reload after editing the source.
 
 To repeat browser verification, use Node.js 22 or newer and a local Chromium executable.
 
@@ -25,7 +25,7 @@ To repeat browser verification, use Node.js 22 or newer and a local Chromium exe
 node dev/visual_test.mjs --browser <chromium-executable>
 ```
 
-The script captures both themes at 1280, 1440, 846, 390, and 430 px and checks that every image decodes. Pass `--primary-output docs/screenshots` to save the four primary shots, or `--github` to also check GitHub's sanitized Markdown and native image selection. [Desktop light](docs/screenshots/desktop-light.png) · [Desktop dark](docs/screenshots/desktop-dark.png) · [Mobile light](docs/screenshots/mobile-light.png) · [Mobile dark](docs/screenshots/mobile-dark.png)
+The script checks both themes at 1280, 1440, 846, 390, and 430 px. It confirms that every image decodes and each theme selects the same assets at every width. Pass `--primary-output docs/screenshots` to save the four primary shots, or `--github` to also check GitHub's sanitized Markdown and native image selection. [Desktop light](docs/screenshots/desktop-light.png) · [Desktop dark](docs/screenshots/desktop-dark.png) · [Narrow light](docs/screenshots/narrow-light.png) · [Narrow dark](docs/screenshots/narrow-dark.png)
 
 ## Update the content
 
@@ -43,8 +43,8 @@ The **Refresh profile activity** workflow runs daily and supports manual runs fr
 
 ## Design decisions
 
-The design combines a dotted developer notebook with an indie studio's editorial typography and a small clay-style workstation. The opening cards pair a periwinkle hero, a plum terminal, and an apricot map with deeper variants for dark mode. Project windows and a single grouped tech stack follow.
+The design takes its ruled margins and inset panels from the exercise board. Parchment, umber, and rust set the light palette. The dark palette carries the same warm tones into a charcoal ground. Smaller headlines and a short introduction give the project images and activity graphs more room.
 
-Bricolage Grotesque gives the portfolio and supporting copy a shared voice, with DM Mono for terminal text and captions. The renderer measures advance widths with FontTools, then draws glyph outlines into the SVGs. This keeps wrapping and type consistent when GitHub displays each SVG as an image.
+Host Grotesk and IBM Plex Mono give headings, supporting text, and terminal output distinct roles. The renderer measures advance widths with FontTools, then draws glyph outlines into the SVGs. This keeps wrapping and type consistent when GitHub displays each SVG as an image.
 
-Components are separate SVGs with dedicated 840 px desktop and 368 px mobile compositions. Native links wrap individual project and contact images. Picture sources select theme and width where supported, and the image fallback scales with the README column. Alt text and native text equivalents carry the content outside the artwork. The CRT scanline, terminal cursor, paper plane, and sparkles animate with SVG CSS in supporting browsers and use a still frame when reduced motion is requested.
+Each component uses a single artboard, with the main sections drawn at 840 px. Picture sources select the theme, and each image scales with the README column. Native links wrap individual project and contact images. Alt text and native text equivalents carry the content outside the artwork. SVG motion uses a still frame when reduced motion is requested.

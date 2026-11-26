@@ -85,16 +85,15 @@ class Tile:
             self.text(x, y + index * leading, line, size, face, fill)
         return y + len(lines) * leading
 
-    def paper(self, color="paper", dotted=False, palette=None):
+    def board(self, top=False):
         t = self.ctx.t
-        frame = palette or t
-        radius = self.ctx.tokens["shape"]["card"]
-        self.add(rect(1, 1, self.width - 2, self.height - 2, frame[color], radius,
-                      stroke=frame["line"], stroke_width=self.ctx.tokens["shape"]["border"]))
-        if dotted:
-            self.defs["dots"] = ('<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">'
-                                 + circle(2, 2, 1, frame["dot"], opacity=".35") + "</pattern>")
-            self.add(rect(2, 2, self.width - 4, self.height - 4, "url(#dots)", radius))
+        rail = self.ctx.tokens["spacing"]["rail"]
+        bottom = self.height - .65
+        ruling = f"M{rail} 0V{self.height}M{self.width - rail} 0V{self.height}M0 {bottom}H{self.width}"
+        if top:
+            ruling += f"M0 .65H{self.width}"
+        self.add(rect(0, 0, self.width, self.height, t["paper"]),
+                 path(ruling, stroke=t["line"], stroke_width=1.3))
 
     def image(self, file, x, y, width, height, radius):
         clip = f"clip-{len(self.defs)}"
