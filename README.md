@@ -65,7 +65,7 @@
 <div>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/activity-dark.svg">
-  <img src="assets/generated/activity-light.svg" width="100%" alt="GitHub public contribution calendar. 53 contributions from 2025-12-14 to 2026-12-14.">
+  <img src="assets/generated/activity-light.svg" width="100%" alt="GitHub public contribution calendar. 53 contributions from 2025-12-14 to 2026-12-15.">
 </picture>
 </div>
 
